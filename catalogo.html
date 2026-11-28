@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - Pelusa Crochet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="hero-pequeño">
+    <h1>Catálogo Completo</h1>
+    <p>Explora todos nuestros productos hechos a mano</p>
+</section>
+
+<div id="adminCatalogoBar" class="admin-catalogo-bar" style="display:none">
+    <span>⭐ <b>Modo Superusuario:</b> puedes crear, editar o eliminar productos directamente en la base de datos.</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="boton" style="padding:8px 18px;font-size:13px" onclick="abrirModalProductoCatalogo(null)">➕ Agregar Producto</button>
+        <button class="btn-panel-sec" onclick="window.location.href='panel.html'">📊 Ir al Panel Completo</button>
+    </div>
+</div>
+
+<div class="filtros">
+    <button class="filtro-btn activo" onclick="filtrar('todos', this)">Todos</button>
+    <button class="filtro-btn" onclick="filtrar('amigurumi', this)">Amigurumis</button>
+    <button class="filtro-btn" onclick="filtrar('ropa', this)">Ropa</button>
+    <button class="filtro-btn" onclick="filtrar('accesorios', this)">Accesorios</button>
+    <button class="filtro-btn" onclick="filtrar('hogar', this)">Hogar</button>
+    <button class="filtro-btn" onclick="filtrar('flores', this)">Flores</button>
+</div>
+
+<div class="catalogo-grid" id="catalogoGrid"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

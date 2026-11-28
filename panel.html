@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Pelusa Crochet</title>
+    <link rel="stylesheet" href="style.css">
+    <style>body.panel-body > header, body.panel-body > footer { display: none !important; }</style>
+</head>
+
+<body class="panel-body">
+
+    <div class="panel-app" id="panel-app" style="display:none">
+        <header class="admin-topbar">
+            <div class="admin-topbar-left">
+                <span class="admin-brand">Pelusa Crochet</span>
+                <span class="admin-divider">/</span>
+                <span class="admin-section-title">Gestión Interna</span>
+            </div>
+            <div class="admin-topbar-right">
+                <div class="admin-user-info">
+                    <span id="panel-user-name" class="admin-user-name"></span>
+                    <span id="panel-rol-badge" class="admin-badge"></span>
+                </div>
+                <div class="admin-header-actions">
+                    <a href="index.html" class="admin-btn admin-btn-ghost">Ver tienda</a>
+                    <a id="btn-django-admin" href="/admin/" target="_blank" class="admin-btn admin-btn-ghost"
+                        style="display:none">Django Admin</a>
+                    <button class="admin-btn admin-btn-ghost" onclick="recargarTodoPanel()"
+                        title="Recargar información">Actualizar</button>
+                    <button class="admin-btn admin-btn-danger" onclick="cerrarSesionHeader()">Cerrar sesión</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <div id="aviso-solo-lectura" class="admin-banner admin-banner-warning" style="display:none">
+                <strong>Modo consulta:</strong> Tu cuenta tiene permisos de empleado (lectura). La creación, edición y
+                eliminación de registros requiere privilegios de superusuario.
+            </div>
+            <div id="aviso-superusuario" class="admin-banner admin-banner-success" style="display:none">
+
+            </div>
+
+            <section class="admin-stats-grid">
+                <div class="admin-stat-card">
+                    <div class="stat-caption">Productos</div>
+                    <div class="stat-number" id="kpi-productos">-</div>
+                    <div class="stat-sub">En catálogo</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="stat-caption">Categorías</div>
+                    <div class="stat-number" id="kpi-categorias">-</div>
+                    <div class="stat-sub">Líneas de producto</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="stat-caption">Clientes</div>
+                    <div class="stat-number" id="kpi-clientes">-</div>
+                    <div class="stat-sub">Registrados</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="stat-caption">Pedidos</div>
+                    <div class="stat-number" id="kpi-pedidos">-</div>
+                    <div class="stat-sub">Histórico total</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="stat-caption">Personal</div>
+                    <div class="stat-number" id="kpi-empleados">-</div>
+                    <div class="stat-sub">Usuarios del sistema</div>
+                </div>
+                <div class="admin-stat-card stat-accent">
+                    <div class="stat-caption">Ventas activas</div>
+                    <div class="stat-number" id="kpi-ventas">-</div>
+                    <div class="stat-sub">Sin contar cancelados</div>
+                </div>
+            </section>
+
+            <section class="admin-work-area">
+                <div class="admin-nav-tabs">
+                    <button class="admin-tab-btn activo" data-tabla="productos"
+                        onclick="cambiarTablaPanel('productos', this)">Productos</button>
+                    <button class="admin-tab-btn" data-tabla="categorias"
+                        onclick="cambiarTablaPanel('categorias', this)">Categorías</button>
+                    <button class="admin-tab-btn" data-tabla="clientes"
+                        onclick="cambiarTablaPanel('clientes', this)">Clientes</button>
+                    <button class="admin-tab-btn" data-tabla="pedidos"
+                        onclick="cambiarTablaPanel('pedidos', this)">Pedidos</button>
+                    <button class="admin-tab-btn" data-tabla="detalles"
+                        onclick="cambiarTablaPanel('detalles', this)">Detalles de Pedido</button>
+                    <button class="admin-tab-btn" data-tabla="empleados"
+                        onclick="cambiarTablaPanel('empleados', this)">Personal</button>
+                </div>
+
+                <div class="admin-controls-bar">
+                    <div class="admin-search-box">
+                        <input type="text" id="panel-buscador" class="admin-input-search"
+                            placeholder="Buscar por nombre, código o ID..." oninput="renderTablaActiva()">
+                    </div>
+
+                    <div class="admin-filters-area" id="admin-filters-area"></div>
+
+                    <div class="admin-actions-bar">
+                        <span id="panel-contador-filas" class="admin-counter">0 registros</span>
+                        <button class="admin-btn admin-btn-secondary" onclick="exportarCSV()"
+                            title="Descargar datos en formato CSV">Exportar CSV</button>
+                        <button id="btn-nuevo-registro" class="admin-btn admin-btn-primary" style="display:none"
+                            onclick="abrirModalCrud(null)">Nuevo registro</button>
+                    </div>
+                </div>
+
+                <div class="admin-table-container">
+                    <div id="panel-mensaje-flash" class="admin-flash" style="display:none"></div>
+                    <div class="admin-table-scroll">
+                        <table class="admin-data-table" id="panel-tabla">
+                            <thead id="panel-thead"></thead>
+                            <tbody id="panel-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <section id="panel-bloqueado" class="admin-auth-required" style="display:none">
+        <div class="admin-auth-card">
+            <h2>Acceso Restringido</h2>
+            <p>Se requiere una sesión activa con permisos de empleado o superusuario.</p>
+            <button class="admin-btn admin-btn-primary" onclick="window.location.href='login.html'">Iniciar
+                sesión</button>
+        </div>
+    </section>
+
+    <div id="modal-crud" class="admin-modal" style="display:none"
+        onclick="if(event.target.id==='modal-crud')cerrarModalCrud()">
+        <div class="admin-modal-dialog">
+            <div class="admin-modal-header">
+                <h3 id="modal-crud-titulo">Registro</h3>
+                <button class="admin-modal-close" onclick="cerrarModalCrud()">✕</button>
+            </div>
+            <div id="modal-crud-error" class="admin-modal-error" style="display:none"></div>
+            <form id="modal-crud-form" onsubmit="guardarRegistroCrud(event)">
+                <div id="modal-crud-campos" class="admin-modal-body"></div>
+                <div class="admin-modal-footer">
+                    <button type="button" class="admin-btn admin-btn-ghost"
+                        onclick="cerrarModalCrud()">Cancelar</button>
+                    <button type="submit" class="admin-btn admin-btn-primary" id="modal-crud-submit">Guardar
+                        cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        let _panelUsuario = null;
+        let _tablaActiva = 'productos';
+        let _editandoId = null;
+        let _filtroEstado = 'todos';
+        let _filtroCategoria = 'todas';
+        let _sortCol = null;
+        let _sortAsc = true;
+
+        const _datosPanel = {
+            productos: [],
+            categorias: [],
+            clientes: [],
+            pedidos: [],
+            detalles: [],
+            empleados: []
+        };
+
+        async function initPanel() {
+            try {
+                const res = await fetch(getApiBase() + '/api/auth/me/', { credentials: 'include' });
+                const data = await res.json();
+                if (!data.autenticado || !data.usuario) {
+                    document.getElementById('panel-bloqueado').style.display = 'flex';
+                    return;
+                }
+                _panelUsuario = data.usuario;
+                document.getElementById('panel-app').style.display = 'block';
+                document.getElementById('panel-user-name').textContent =
+                    _panelUsuario.nombre_completo + ' (' + _panelUsuario.username + ')';
+
+                const badge = document.getElementById('panel-rol-badge');
+                if (_panelUsuario.es_administrador) {
+                    badge.textContent = 'Superusuario';
+                    badge.className = 'admin-badge badge-admin';
+                    document.getElementById('aviso-superusuario').style.display = 'block';
+                    document.getElementById('btn-nuevo-registro').style.display = 'inline-block';
+                    const btnAdmin = document.getElementById('btn-django-admin');
+                    btnAdmin.href = getApiBase() + '/admin/';
+                    btnAdmin.style.display = 'inline-block';
+                } else {
+                    badge.textContent = 'Empleado';
+                    badge.className = 'admin-badge badge-empleado';
+                    document.getElementById('aviso-solo-lectura').style.display = 'block';
+                }
+
+                await recargarTodoPanel();
+            } catch (e) {
+                document.getElementById('panel-bloqueado').style.display = 'flex';
+            }
+        }
+
+        async function recargarTodoPanel() {
+            const base = getApiBase();
+            const opts = { credentials: 'include' };
+            try {
+                const [rRes, rCat, rProd, rCli, rPed, rDet, rEmp] = await Promise.all([
+                    fetch(base + '/api/resumen/', opts).then(r => r.json()),
+                    fetch(base + '/api/categorias/', opts).then(r => r.json()),
+                    fetch(base + '/api/productos/?todos=1', opts).then(r => r.json()),
+                    fetch(base + '/api/clientes/', opts).then(r => r.json()),
+                    fetch(base + '/api/pedidos/', opts).then(r => r.json()),
+                    fetch(base + '/api/detalles-pedido/', opts).then(r => r.json()),
+                    fetch(base + '/api/empleados/', opts).then(r => r.json())
+                ]);
+
+                if (rRes.ok && rRes.totales) {
+                    document.getElementById('kpi-productos').textContent = rRes.totales.productos;
+                    document.getElementById('kpi-categorias').textContent = rRes.totales.categorias;
+                    document.getElementById('kpi-clientes').textContent = rRes.totales.clientes;
+                    document.getElementById('kpi-pedidos').textContent = rRes.totales.pedidos;
+                    document.getElementById('kpi-empleados').textContent = rRes.totales.empleados;
+                    document.getElementById('kpi-ventas').textContent = '$' + Number(rRes.totales.ventas_totales).toLocaleString('es-MX', { minimumFractionDigits: 2 });
+                }
+                _datosPanel.categorias = rCat.categorias || [];
+                _datosPanel.productos = rProd.productos || [];
+                _datosPanel.clientes = rCli.clientes || [];
+                _datosPanel.pedidos = rPed.pedidos || [];
+                _datosPanel.detalles = rDet.detalles || [];
+                _datosPanel.empleados = rEmp.empleados || [];
+
+                actualizarFiltrosContextuales();
+                renderTablaActiva();
+            } catch (err) {
+                mostrarFlashPanel('Error al sincronizar con el servidor: ' + err.message, true);
+            }
+        }
+
+        function cambiarTablaPanel(tabla, btn) {
+            _tablaActiva = tabla;
+            _sortCol = null;
+            _sortAsc = true;
+            _filtroEstado = 'todos';
+            _filtroCategoria = 'todas';
+            document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('activo'));
+            if (btn) btn.classList.add('activo');
+            document.getElementById('panel-buscador').value = '';
+            actualizarFiltrosContextuales();
+            renderTablaActiva();
+        }
+
+        function actualizarFiltrosContextuales() {
+            const cont = document.getElementById('admin-filters-area');
+            if (!cont) return;
+
+            if (_tablaActiva === 'pedidos') {
+                cont.innerHTML =
+                    '<label class="admin-filter-label">Estado:</label>' +
+                    '<select class="admin-select" onchange="_filtroEstado=this.value; renderTablaActiva();">' +
+                    '<option value="todos">Todos los estados</option>' +
+                    '<option value="pendiente">Pendiente</option>' +
+                    '<option value="confirmado">Confirmado</option>' +
+                    '<option value="enviado">Enviado</option>' +
+                    '<option value="entregado">Entregado</option>' +
+                    '<option value="cancelado">Cancelado</option>' +
+                    '</select>';
+            } else if (_tablaActiva === 'productos') {
+                const catOpts = (_datosPanel.categorias || []).map(c =>
+                    '<option value="' + c.id + '">' + esc(c.nombre) + '</option>'
+                ).join('');
+                cont.innerHTML =
+                    '<label class="admin-filter-label">Categoría:</label>' +
+                    '<select class="admin-select" onchange="_filtroCategoria=this.value; renderTablaActiva();">' +
+                    '<option value="todas">Todas las categorías</option>' +
+                    catOpts +
+                    '</select>';
+            } else {
+                cont.innerHTML = '';
+            }
+        }
+
+        function esc(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function mostrarFlashPanel(msg, esError) {
+            const el = document.getElementById('panel-mensaje-flash');
+            el.textContent = msg;
+            el.className = 'admin-flash ' + (esError ? 'flash-error' : 'flash-ok');
+            el.style.display = 'block';
+            setTimeout(() => { el.style.display = 'none'; }, 3500);
+        }
+
+        function accionesFila(id) {
+            if (!_panelUsuario || !_panelUsuario.es_administrador) return '';
+            return '<td class="col-actions">' +
+                '<button class="admin-action-btn btn-edit" onclick="abrirModalCrud(' + id + ')">Editar</button>' +
+                '<button class="admin-action-btn btn-delete" onclick="eliminarRegistroCrud(' + id + ')">Eliminar</button>' +
+                '</td>';
+        }
+
+        function ordenarPor(col) {
+            if (_sortCol === col) {
+                _sortAsc = !_sortAsc;
+            } else {
+                _sortCol = col;
+                _sortAsc = true;
+            }
+            renderTablaActiva();
+        }
+
+        function getListaFiltrada() {
+            const q = (document.getElementById('panel-buscador').value || '').toLowerCase().trim();
+            let lista = (_datosPanel[_tablaActiva] || []).slice();
+
+            if (_tablaActiva === 'pedidos' && _filtroEstado !== 'todos') {
+                lista = lista.filter(p => p.estado === _filtroEstado);
+            }
+            if (_tablaActiva === 'productos' && _filtroCategoria !== 'todas') {
+                lista = lista.filter(p => String(p.categoria_id) === String(_filtroCategoria));
+            }
+
+            if (q) {
+                lista = lista.filter(item => JSON.stringify(item).toLowerCase().includes(q));
+            }
+
+            if (_sortCol) {
+                lista.sort((a, b) => {
+                    let va = a[_sortCol];
+                    let vb = b[_sortCol];
+                    if (typeof va === 'string') va = va.toLowerCase();
+                    if (typeof vb === 'string') vb = vb.toLowerCase();
+                    if (va < vb) return _sortAsc ? -1 : 1;
+                    if (va > vb) return _sortAsc ? 1 : -1;
+                    return 0;
+                });
+            }
+
+            return lista;
+        }
+
+        function thSortable(col, label) {
+            const indicator = _sortCol === col ? (_sortAsc ? ' ↑' : ' ↓') : '';
+            return '<th class="th-sortable" onclick="ordenarPor(\'' + col + '\')">' + label + '<span class="sort-indicator">' + indicator + '</span></th>';
+        }
+
+        function renderTablaActiva() {
+            const thead = document.getElementById('panel-thead');
+            const tbody = document.getElementById('panel-tbody');
+            const esAdmin = _panelUsuario && _panelUsuario.es_administrador;
+            const thAcc = esAdmin ? '<th class="th-actions">Acciones</th>' : '';
+
+            const lista = getListaFiltrada();
+            document.getElementById('panel-contador-filas').textContent = lista.length + ' registro(s)';
+
+            if (_tablaActiva === 'productos') {
+                thead.innerHTML = '<tr>' +
+                    thSortable('id', 'ID') +
+                    '<th>Imagen</th>' +
+                    thSortable('codigo', 'Código') +
+                    thSortable('nombre', 'Nombre') +
+                    thSortable('categoria_nombre', 'Categoría') +
+                    thSortable('precio', 'Precio') +
+                    thSortable('stock', 'Stock') +
+                    thSortable('destacado', 'Destacado') +
+                    thSortable('activo', 'Estado') +
+                    thAcc + '</tr>';
+
+                tbody.innerHTML = lista.map(p =>
+                    '<tr>' +
+                    '<td class="cell-mono">' + p.id + '</td>' +
+                    '<td><img class="table-thumb" src="' + normalizarImagen(p.imagen) + '" alt=""></td>' +
+                    '<td class="cell-mono">' + esc(p.codigo) + '</td>' +
+                    '<td><strong>' + esc(p.nombre) + '</strong>' + (p.descripcion ? '<div class="cell-sub">' + esc(p.descripcion) + '</div>' : '') + '</td>' +
+                    '<td>' + esc(p.categoria_nombre) + '</td>' +
+                    '<td class="cell-num">$' + Number(p.precio).toFixed(2) + '</td>' +
+                    '<td class="cell-num">' + p.stock + '</td>' +
+                    '<td>' + (p.destacado ? '<span class="chip chip-accent">Destacado</span>' : '<span class="chip chip-muted">No</span>') + '</td>' +
+                    '<td><span class="chip ' + (p.activo ? 'chip-success' : 'chip-muted') + '">' + (p.activo ? 'Activo' : 'Inactivo') + '</span></td>' +
+                    accionesFila(p.id) +
+                    '</tr>'
+                ).join('');
+            } else if (_tablaActiva === 'categorias') {
+                thead.innerHTML = '<tr>' +
+                    thSortable('id', 'ID') +
+                    '<th>Imagen</th>' +
+                    thSortable('nombre', 'Nombre') +
+                    thSortable('slug', 'Slug') +
+                    '<th>Descripción</th>' +
+                    thSortable('total_productos', 'Productos') +
+                    thAcc + '</tr>';
+
+                tbody.innerHTML = lista.map(c =>
+                    '<tr>' +
+                    '<td class="cell-mono">' + c.id + '</td>' +
+                    '<td><img class="table-thumb" src="' + normalizarImagen(c.imagen) + '" alt=""></td>' +
+                    '<td><strong>' + esc(c.nombre) + '</strong></td>' +
+                    '<td class="cell-mono">' + esc(c.slug) + '</td>' +
+                    '<td class="cell-sub">' + esc(c.descripcion) + '</td>' +
+                    '<td class="cell-num">' + c.total_productos + '</td>' +
+                    accionesFila(c.id) +
+                    '</tr>'
+                ).join('');
+            } else if (_tablaActiva === 'clientes') {
+                thead.innerHTML = '<tr>' +
+                    thSortable('id', 'ID') +
+                    thSortable('nombre', 'Nombre') +
+                    thSortable('email', 'Correo') +
+                    thSortable('telefono', 'Teléfono') +
+                    '<th>Dirección</th>' +
+                    '<th>Contraseña</th>' +
+                    thAcc + '</tr>';
+
+                tbody.innerHTML = lista.map(c =>
+                    '<tr>' +
+                    '<td class="cell-mono">' + c.id + '</td>' +
+                    '<td><strong>' + esc(c.nombre) + '</strong></td>' +
+                    '<td>' + esc(c.email) + '</td>' +
+                    '<td>' + esc(c.telefono || '—') + '</td>' +
+                    '<td class="cell-sub">' + esc(c.direccion || '—') + '</td>' +
+                    '<td class="cell-mono">' + esc(c.password) + '</td>' +
+                    accionesFila(c.id) +
+                    '</tr>'
+                ).join('');
+            } else if (_tablaActiva === 'pedidos') {
+                thead.innerHTML = '<tr>' +
+                    thSortable('id', 'ID') +
+                    thSortable('codigo', 'Código') +
+                    thSortable('nombre_contacto', 'Contacto') +
+                    thSortable('metodo_pago', 'Pago') +
+                    thSortable('total', 'Total') +
+                    thSortable('estado', 'Estado') +
+                    '<th>Artículos</th>' +
+                    '<th>Notas</th>' +
+                    thAcc + '</tr>';
+
+                tbody.innerHTML = lista.map(p => {
+                    const dets = (p.detalles || []).map(d => esc(d.nombre_producto) + ' ×' + d.cantidad).join(', ') || '—';
+                    const estadoHtml = esAdmin
+                        ? '<select class="admin-select-status status-' + esc(p.estado) + '" onchange="cambiarEstadoPedidoRapido(' + p.id + ', this.value)">' +
+                        ['pendiente', 'confirmado', 'enviado', 'entregado', 'cancelado'].map(st =>
+                            '<option value="' + st + '"' + (p.estado === st ? ' selected' : '') + '>' + st.charAt(0).toUpperCase() + st.slice(1) + '</option>'
+                        ).join('') + '</select>'
+                        : '<span class="chip status-' + esc(p.estado) + '">' + esc(p.estado) + '</span>';
+
+                    return '<tr>' +
+                        '<td class="cell-mono">' + p.id + '</td>' +
+                        '<td class="cell-mono">' + esc(p.codigo) + '</td>' +
+                        '<td><strong>' + esc(p.nombre_contacto) + '</strong>' + (p.email_contacto ? '<div class="cell-sub">' + esc(p.email_contacto) + '</div>' : '') + '</td>' +
+                        '<td class="cell-capitalize">' + esc(p.metodo_pago) + '</td>' +
+                        '<td class="cell-num">$' + Number(p.total).toFixed(2) + '</td>' +
+                        '<td>' + estadoHtml + '</td>' +
+                        '<td class="cell-sub">' + dets + '</td>' +
+                        '<td class="cell-sub">' + esc(p.notas || '—') + '</td>' +
+                        accionesFila(p.id) +
+                        '</tr>';
+                }).join('');
+            } else if (_tablaActiva === 'detalles') {
+                thead.innerHTML = '<tr>' +
+                    thSortable('id', 'ID') +
+                    thSortable('pedido_codigo', 'Pedido') +
+                    thSortable('producto_id', 'Prod ID') +
+                    thSortable('nombre_producto', 'Producto') +
+                    thSortable('cantidad', 'Cantidad') +
+                    thSortable('precio_unitario', 'Precio Unit.') +
+                    thSortable('subtotal', 'Subtotal') +
+                    thAcc + '</tr>';
+
+                tbody.innerHTML = lista.map(d =>
+                    '<tr>' +
+                    '<td class="cell-mono">' + d.id + '</td>' +
+                    '<td class="cell-mono">' + esc(d.pedido_codigo || ('#' + d.pedido_id)) + '</td>' +
+                    '<td class="cell-mono">' + (d.producto_id || '—') + '</td>' +
+                    '<td><strong>' + esc(d.nombre_producto) + '</strong></td>' +
+                    '<td class="cell-num">' + d.cantidad + '</td>' +
+                    '<td class="cell-num">$' + Number(d.precio_unitario).toFixed(2) + '</td>' +
+                    '<td class="cell-num">$' + Number(d.subtotal).toFixed(2) + '</td>' +
+                    accionesFila(d.id) +
+                    '</tr>'
+                ).join('');
+            } else if (_tablaActiva === 'empleados') {
+                thead.innerHTML = '<tr>' +
+                    thSortable('id', 'ID') +
+                    thSortable('username', 'Usuario') +
+                    thSortable('nombre_completo', 'Nombre') +
+                    thSortable('email', 'Correo') +
+                    thSortable('rol', 'Rol') +
+                    thSortable('telefono', 'Teléfono') +
+                    thSortable('is_superuser', 'Superusuario') +
+                    thSortable('is_active', 'Estado') +
+                    thAcc + '</tr>';
+
+                tbody.innerHTML = lista.map(e =>
+                    '<tr>' +
+                    '<td class="cell-mono">' + e.id + '</td>' +
+                    '<td class="cell-mono"><strong>' + esc(e.username) + '</strong></td>' +
+                    '<td>' + esc(e.nombre_completo) + '</td>' +
+                    '<td>' + esc(e.email || '—') + '</td>' +
+                    '<td><span class="chip ' + (e.rol === 'admin' ? 'chip-admin' : 'chip-emp') + '">' + esc(e.rol) + '</span></td>' +
+                    '<td>' + esc(e.telefono || '—') + '</td>' +
+                    '<td>' + (e.is_superuser ? '<span class="chip chip-accent">Sí</span>' : '<span class="chip chip-muted">No</span>') + '</td>' +
+                    '<td><span class="chip ' + (e.is_active ? 'chip-success' : 'chip-muted') + '">' + (e.is_active ? 'Activo' : 'Inactivo') + '</span></td>' +
+                    accionesFila(e.id) +
+                    '</tr>'
+                ).join('');
+            }
+
+            if (!lista.length) {
+                tbody.innerHTML = '<tr><td colspan="12" class="table-empty">No se encontraron registros en esta vista.</td></tr>';
+            }
+        }
+
+        async function cambiarEstadoPedidoRapido(id, nuevoEstado) {
+            try {
+                const res = await fetch(getApiBase() + '/api/pedidos/' + id + '/cambiar-estado/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ estado: nuevoEstado })
+                });
+                const data = await res.json();
+                if (!data.ok) throw new Error(data.error || 'No se pudo actualizar el estado.');
+                mostrarFlashPanel('Pedido #' + id + ' actualizado a ' + nuevoEstado + '.', false);
+                await recargarTodoPanel();
+            } catch (e) {
+                mostrarFlashPanel(e.message, true);
+            }
+        }
+
+        function exportarCSV() {
+            const lista = getListaFiltrada();
+            if (!lista.length) {
+                alert('No hay registros para exportar.');
+                return;
+            }
+            const headers = Object.keys(lista[0]).filter(k => k !== 'detalles');
+            const rows = [headers.join(',')];
+
+            lista.forEach(item => {
+                const row = headers.map(h => {
+                    let val = item[h];
+                    if (val == null) val = '';
+                    val = String(val).replace(/"/g, '""');
+                    return '"' + val + '"';
+                });
+                rows.push(row.join(','));
+            });
+
+            const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'pelusa_' + _tablaActiva + '_' + new Date().toISOString().slice(0, 10) + '.csv';
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function campoInput(name, label, value, type, extra) {
+            type = type || 'text';
+            extra = extra || '';
+            if (type === 'textarea') {
+                return '<div class="admin-form-group"><label>' + label + '</label><textarea name="' + name + '" class="admin-input" ' + extra + '>' + esc(value) + '</textarea></div>';
+            }
+            if (type === 'checkbox') {
+                return '<label class="admin-checkbox-label"><input type="checkbox" name="' + name + '"' + (value ? ' checked' : '') + '> ' + label + '</label>';
+            }
+            return '<div class="admin-form-group"><label>' + label + '</label><input type="' + type + '" name="' + name + '" class="admin-input" value="' + esc(value) + '" ' + extra + '></div>';
+        }
+
+        function campoSelect(name, label, options, selectedVal) {
+            return '<div class="admin-form-group"><label>' + label + '</label><select name="' + name + '" class="admin-select">' +
+                options.map(o => '<option value="' + esc(o.value) + '"' + (String(o.value) === String(selectedVal) ? ' selected' : '') + '>' + esc(o.label) + '</option>').join('') +
+                '</select></div>';
+        }
+
+        function abrirModalCrud(id) {
+            if (!_panelUsuario || !_panelUsuario.es_administrador) return;
+            _editandoId = id;
+            const item = id ? (_datosPanel[_tablaActiva] || []).find(x => x.id === id) : null;
+            const titulos = {
+                productos: 'Producto',
+                categorias: 'Categoría',
+                clientes: 'Cliente',
+                pedidos: 'Pedido',
+                detalles: 'Detalle de Pedido',
+                empleados: 'Empleado'
+            };
+            document.getElementById('modal-crud-titulo').textContent = (item ? 'Editar ' : 'Nuevo ') + titulos[_tablaActiva];
+            document.getElementById('modal-crud-error').style.display = 'none';
+
+            let html = '';
+            if (_tablaActiva === 'productos') {
+                const catOpts = _datosPanel.categorias.map(c => ({ value: c.id, label: c.nombre }));
+                html =
+                    '<div class="admin-form-row">' +
+                    campoInput('codigo', 'Código único', item ? item.codigo : '', 'text', 'required placeholder="ej: avenger-ironman"') +
+                    campoSelect('categoria_id', 'Categoría', catOpts, item ? item.categoria_id : (catOpts[0] ? catOpts[0].value : '')) +
+                    '</div>' +
+                    campoInput('nombre', 'Nombre', item ? item.nombre : '', 'text', 'required') +
+                    '<div class="admin-form-row">' +
+                    campoInput('precio', 'Precio ($)', item ? item.precio : '150.00', 'number', 'step="0.01" min="0" required') +
+                    campoInput('stock', 'Stock', item ? item.stock : 20, 'number', 'min="0" required') +
+                    '</div>' +
+                    campoInput('imagen', 'Ruta de imagen', item ? item.imagen : '/static/Imagenes/amigurumi.png', 'text') +
+                    campoInput('descripcion', 'Descripción', item ? item.descripcion : '', 'textarea') +
+                    '<div class="admin-form-checks">' +
+                    campoInput('destacado', 'Producto destacado', item ? item.destacado : false, 'checkbox') +
+                    campoInput('activo', 'Activo en catálogo', item ? item.activo : true, 'checkbox') +
+                    '</div>';
+            } else if (_tablaActiva === 'categorias') {
+                html =
+                    '<div class="admin-form-row">' +
+                    campoInput('nombre', 'Nombre', item ? item.nombre : '', 'text', 'required') +
+                    campoInput('slug', 'Slug', item ? item.slug : '', 'text', 'placeholder="ej: amigurumis"') +
+                    '</div>' +
+                    campoInput('imagen', 'Ruta de imagen', item ? item.imagen : '/static/Imagenes/amigurumi.png', 'text') +
+                    campoInput('descripcion', 'Descripción', item ? item.descripcion : '', 'textarea');
+            } else if (_tablaActiva === 'clientes') {
+                html =
+                    '<div class="admin-form-row">' +
+                    campoInput('nombre', 'Nombre completo', item ? item.nombre : '', 'text', 'required') +
+                    campoInput('email', 'Correo electrónico', item ? item.email : '', 'email', 'required') +
+                    '</div>' +
+                    '<div class="admin-form-row">' +
+                    campoInput('telefono', 'Teléfono', item ? item.telefono : '', 'text') +
+                    campoInput('password', 'Contraseña', item ? item.password : 'Qwaszx', 'text', 'required') +
+                    '</div>' +
+                    campoInput('direccion', 'Dirección', item ? item.direccion : '', 'textarea');
+            } else if (_tablaActiva === 'pedidos') {
+                const cliOpts = [{ value: '', label: 'Sin cliente vinculado' }].concat(
+                    _datosPanel.clientes.map(c => ({ value: c.id, label: c.id + ' - ' + c.nombre }))
+                );
+                html =
+                    '<div class="admin-form-row">' +
+                    campoInput('codigo', 'Código de pedido', item ? item.codigo : '', 'text', 'placeholder="Autogenerado si está vacío"') +
+                    campoSelect('cliente_id', 'Cliente', cliOpts, item ? (item.cliente_id || '') : '') +
+                    '</div>' +
+                    campoInput('nombre_contacto', 'Nombre de contacto', item ? item.nombre_contacto : '', 'text', 'required') +
+                    '<div class="admin-form-row">' +
+                    campoInput('email_contacto', 'Correo de contacto', item ? item.email_contacto : '', 'email') +
+                    campoInput('telefono_contacto', 'Teléfono de contacto', item ? item.telefono_contacto : '', 'text') +
+                    '</div>' +
+                    campoInput('direccion_envio', 'Dirección de entrega', item ? item.direccion_envio : '', 'text') +
+                    '<div class="admin-form-row">' +
+                    campoSelect('metodo_pago', 'Método de pago', [
+                        { value: 'transferencia', label: 'Transferencia' },
+                        { value: 'tarjeta', label: 'Tarjeta' },
+                        { value: 'efectivo', label: 'Efectivo' }
+                    ], item ? item.metodo_pago : 'efectivo') +
+                    campoSelect('estado', 'Estado', [
+                        { value: 'pendiente', label: 'Pendiente' },
+                        { value: 'confirmado', label: 'Confirmado' },
+                        { value: 'enviado', label: 'Enviado' },
+                        { value: 'entregado', label: 'Entregado' },
+                        { value: 'cancelado', label: 'Cancelado' }
+                    ], item ? item.estado : 'pendiente') +
+                    '</div>' +
+                    campoInput('total', 'Monto Total ($)', item ? item.total : '0.00', 'number', 'step="0.01" min="0" required') +
+                    campoInput('notas', 'Notas u observaciones', item ? item.notas : '', 'textarea');
+            } else if (_tablaActiva === 'detalles') {
+                const pedOpts = _datosPanel.pedidos.map(p => ({ value: p.id, label: p.codigo + ' - ' + p.nombre_contacto }));
+                const prodOpts = [{ value: '', label: 'Sin producto vinculado' }].concat(
+                    _datosPanel.productos.map(p => ({ value: p.id, label: p.nombre + ' ($' + p.precio + ')' }))
+                );
+                html =
+                    '<div class="admin-form-row">' +
+                    campoSelect('pedido_id', 'Pedido', pedOpts, item ? item.pedido_id : (pedOpts[0] ? pedOpts[0].value : '')) +
+                    campoSelect('producto_id', 'Producto', prodOpts, item ? (item.producto_id || '') : '') +
+                    '</div>' +
+                    campoInput('nombre_producto', 'Nombre del producto', item ? item.nombre_producto : '', 'text', 'required') +
+                    '<div class="admin-form-row">' +
+                    campoInput('cantidad', 'Cantidad', item ? item.cantidad : 1, 'number', 'min="1" required') +
+                    campoInput('precio_unitario', 'Precio unitario ($)', item ? item.precio_unitario : '100.00', 'number', 'step="0.01" min="0" required') +
+                    '</div>';
+            } else if (_tablaActiva === 'empleados') {
+                html =
+                    '<div class="admin-form-row">' +
+                    campoInput('username', 'Usuario de acceso', item ? item.username : '', 'text', 'required') +
+                    campoSelect('rol', 'Rol', [
+                        { value: 'empleado', label: 'Empleado (Solo lectura)' },
+                        { value: 'admin', label: 'Administrador (CRUD)' }
+                    ], item ? item.rol : 'empleado') +
+                    '</div>' +
+                    '<div class="admin-form-row">' +
+                    campoInput('first_name', 'Nombre', item ? item.first_name : '', 'text') +
+                    campoInput('last_name', 'Apellido', item ? item.last_name : '', 'text') +
+                    '</div>' +
+                    '<div class="admin-form-row">' +
+                    campoInput('email', 'Correo electrónico', item ? item.email : '', 'email') +
+                    campoInput('telefono', 'Teléfono', item ? item.telefono : '', 'text') +
+                    '</div>' +
+                    campoInput(
+                        'password',
+                        item ? 'Nueva contraseña (opcional)' : 'Contraseña de acceso',
+                        item ? '' : 'pelusa2026',
+                        'text',
+                        item ? 'placeholder="Dejar en blanco para mantener la actual"' : 'required'
+                    ) +
+                    '<div class="admin-form-checks">' +
+                    campoInput('is_superuser', 'Superusuario', item ? item.is_superuser : false, 'checkbox') +
+                    campoInput('is_staff', 'Acceso al staff', item ? item.is_staff : true, 'checkbox') +
+                    campoInput('is_active', 'Cuenta activa', item ? item.is_active : true, 'checkbox') +
+                    '</div>';
+            }
+
+            document.getElementById('modal-crud-campos').innerHTML = html;
+            document.getElementById('modal-crud').style.display = 'flex';
+        }
+
+        function cerrarModalCrud() {
+            document.getElementById('modal-crud').style.display = 'none';
+            _editandoId = null;
+        }
+
+        async function guardarRegistroCrud(e) {
+            e.preventDefault();
+            const form = e.target;
+            const payload = {};
+            form.querySelectorAll('input, select, textarea').forEach(el => {
+                if (!el.name) return;
+                if (el.type === 'checkbox') payload[el.name] = el.checked;
+                else payload[el.name] = el.value;
+            });
+
+            const rutas = {
+                productos: { crear: '/api/productos/agregar/', editar: id => '/api/productos/' + id + '/editar/' },
+                categorias: { crear: '/api/categorias/agregar/', editar: id => '/api/categorias/' + id + '/editar/' },
+                clientes: { crear: '/api/clientes/registrar/', editar: id => '/api/clientes/' + id + '/editar/' },
+                pedidos: { crear: '/api/pedidos/crear/', editar: id => '/api/pedidos/' + id + '/editar/' },
+                detalles: { crear: '/api/detalles-pedido/agregar/', editar: id => '/api/detalles-pedido/' + id + '/editar/' },
+                empleados: { crear: '/api/empleados/crear/', editar: id => '/api/empleados/' + id + '/editar/' }
+            };
+
+            const url = getApiBase() + (_editandoId ? rutas[_tablaActiva].editar(_editandoId) : rutas[_tablaActiva].crear);
+            const errEl = document.getElementById('modal-crud-error');
+            errEl.style.display = 'none';
+
+            try {
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!data.ok) {
+                    errEl.textContent = data.error || 'No se pudo guardar el registro.';
+                    errEl.style.display = 'block';
+                    return;
+                }
+                cerrarModalCrud();
+                mostrarFlashPanel('Cambios guardados correctamente.', false);
+                await recargarTodoPanel();
+            } catch (err) {
+                errEl.textContent = 'Error de conexión: ' + err.message;
+                errEl.style.display = 'block';
+            }
+        }
+
+        async function eliminarRegistroCrud(id) {
+            if (!confirm('¿Confirmas la eliminación del registro #' + id + '? Esta acción no se puede deshacer.')) return;
+            const rutas = {
+                productos: '/api/productos/' + id + '/eliminar/',
+                categorias: '/api/categorias/' + id + '/eliminar/',
+                clientes: '/api/clientes/' + id + '/eliminar/',
+                pedidos: '/api/pedidos/' + id + '/eliminar/',
+                detalles: '/api/detalles-pedido/' + id + '/eliminar/',
+                empleados: '/api/empleados/' + id + '/eliminar/'
+            };
+            try {
+                const res = await fetch(getApiBase() + rutas[_tablaActiva], {
+                    method: 'DELETE',
+                    credentials: 'include'
+                });
+                const data = await res.json();
+                if (!data.ok) throw new Error(data.error || 'No se pudo eliminar el registro.');
+                mostrarFlashPanel('Registro #' + id + ' eliminado.', false);
+                await recargarTodoPanel();
+            } catch (err) {
+                mostrarFlashPanel(err.message, true);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', initPanel);
+    </script>
+</body>
+
+</html>

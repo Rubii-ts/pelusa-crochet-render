@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuidados - Pelusa Crochet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="hero-pequeño">
+    <h1>Guía de Cuidados</h1>
+    <p>Cuida tu producto tejido para que dure mucho tiempo 🧶</p>
+</section>
+
+<section class="cuidados-seccion">
+    <h2>Consejos Generales</h2>
+    <p class="subtitulo">Sigue estas recomendaciones para mantener tus piezas en perfecto estado</p>
+
+    <div class="tarjetas-cuidado">
+        <div class="tarjeta-cuidado"><div class="icono">💧</div><h3>Lavado Suave</h3><p>Lava siempre a mano o en ciclo delicado. El agua fría o tibia preserva mejor las fibras del tejido.</p></div>
+        <div class="tarjeta-cuidado"><div class="icono">☀️</div><h3>Secado al Aire</h3><p>Nunca uses secadora. Deja secar tendido horizontalmente sobre una toalla para mantener la forma.</p></div>
+        <div class="tarjeta-cuidado"><div class="icono">📦</div><h3>Almacenamiento</h3><p>Guarda en bolsas de tela o cajones. Evita colgar prendas pesadas para que no se deformen.</p></div>
+        <div class="tarjeta-cuidado"><div class="icono">🔆</div><h3>Evitar el Sol</h3><p>La exposición prolongada al sol puede desteñir los colores. Guárdalos en lugares frescos y sin luz directa.</p></div>
+        <div class="tarjeta-cuidado"><div class="icono">✂️</div><h3>Pelusa o Bolitas</h3><p>Si aparecen bolitas de pelusa, usa un quita-pelusas suave. Es normal en prendas de lana con el uso.</p></div>
+        <div class="tarjeta-cuidado"><div class="icono">🧴</div><h3>Jabón Suave</h3><p>Usa jabón neutro o específico para lana. Evita blanqueadores o detergentes agresivos.</p></div>
+    </div>
+
+    <div class="seccion-lavado">
+        <h2>Instrucciones por Tipo de Producto</h2>
+        <div class="tabs">
+            <button class="tab-btn activo" onclick="cambiarTab('amigurumis', this)">🐻 Amigurumis</button>
+            <button class="tab-btn" onclick="cambiarTab('ropa', this)">🧥 Ropa y Accesorios</button>
+            <button class="tab-btn" onclick="cambiarTab('hogar', this)">🛋️ Hogar</button>
+            <button class="tab-btn" onclick="cambiarTab('flores', this)">🌸 Flores</button>
+        </div>
+
+        <div class="tab-contenido activo" id="tab-amigurumis">
+            <div class="pasos-lavado">
+                <div class="paso"><div class="paso-num">1</div><div class="paso-texto"><h4>Sacudir suavemente</h4><p>Retira el polvo superficial sacudiendo con cuidado o usando un cepillo suave de cerdas naturales.</p></div></div>
+                <div class="paso"><div class="paso-num">2</div><div class="paso-texto"><h4>Lavado a mano</h4><p>Sumerge en agua tibia con jabón neutro. Presiona suavemente sin frotar ni retorcer.</p></div></div>
+                <div class="paso"><div class="paso-num">3</div><div class="paso-texto"><h4>Enjuague completo</h4><p>Enjuaga con agua limpia hasta que no quede jabón. Aprieta suavemente para escurrir.</p></div></div>
+                <div class="paso"><div class="paso-num">4</div><div class="paso-texto"><h4>Secado</h4><p>Envuelve en una toalla y aprieta para absorber el agua. Deja secar al aire libre, lejos del sol directo.</p></div></div>
+            </div>
+        </div>
+
+        <div class="tab-contenido" id="tab-ropa">
+            <div class="pasos-lavado">
+                <div class="paso"><div class="paso-num">1</div><div class="paso-texto"><h4>Lavar al revés</h4><p>Voltea la prenda al revés para proteger los colores y el tejido exterior.</p></div></div>
+                <div class="paso"><div class="paso-num">2</div><div class="paso-texto"><h4>Agua fría o tibia</h4><p>Máximo 30°C. El agua caliente puede encoger la lana o deformar la prenda.</p></div></div>
+                <div class="paso"><div class="paso-num">3</div><div class="paso-texto"><h4>No retorcer</h4><p>Nunca exprimas retorciendo. Presiona suavemente contra el lavabo o enrolla en una toalla.</p></div></div>
+                <div class="paso"><div class="paso-num">4</div><div class="paso-texto"><h4>Tender horizontal</h4><p>Tiende la prenda plana sobre una superficie limpia para que conserve su forma al secar.</p></div></div>
+            </div>
+        </div>
+
+        <div class="tab-contenido" id="tab-hogar">
+            <div class="pasos-lavado">
+                <div class="paso"><div class="paso-num">1</div><div class="paso-texto"><h4>Revisar el relleno</h4><p>Para cojines: retira el relleno antes de lavar la funda tejida por separado.</p></div></div>
+                <div class="paso"><div class="paso-num">2</div><div class="paso-texto"><h4>Lavado suave</h4><p>A mano o en ciclo delicado a 30°C máximo con jabón neutro.</p></div></div>
+                <div class="paso"><div class="paso-num">3</div><div class="paso-texto"><h4>Sin secadora</h4><p>Tender al aire libre en horizontal. Las mantas pueden tenderse en tendedero plano.</p></div></div>
+            </div>
+        </div>
+
+        <div class="tab-contenido" id="tab-flores">
+            <div class="pasos-lavado">
+                <div class="paso"><div class="paso-num">1</div><div class="paso-texto"><h4>Limpiar con brocha</h4><p>Para quitar el polvo usa una brocha suave o paño seco. Generalmente no requieren lavado con agua.</p></div></div>
+                <div class="paso"><div class="paso-num">2</div><div class="paso-texto"><h4>Si es necesario lavar</h4><p>Introduce brevemente en agua fría con jabón neutro y escurre sin exprimir. Seca al aire.</p></div></div>
+                <div class="paso"><div class="paso-num">3</div><div class="paso-texto"><h4>Alambre interior</h4><p>Si tienen tallo de alambre, sécalas completamente antes de guardar para evitar oxidación.</p></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="advertencias">
+        <h3>⚠️ Lo que debes evitar</h3>
+        <ul>
+            <li>No uses secadora ni planchado directo sobre el tejido</li>
+            <li>No uses cloro ni blanqueadores</li>
+            <li>No frotes el tejido con fuerza, puede deformar los puntos</li>
+            <li>Evita dejar los productos mojados por mucho tiempo</li>
+            <li>No guardes con bolas de naftalina directamente sobre el tejido</li>
+        </ul>
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

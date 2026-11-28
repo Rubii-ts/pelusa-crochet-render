@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Pelusa Crochet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <section class="hero-pequeño">
+        <h1>Acceso a Pelusa Crochet</h1>
+        <p>Inicia sesión como empleado, superusuario o cliente</p>
+    </section>
+
+    <section class="seccion-login">
+        <div class="tabs-login">
+            <button class="tab-login activo" onclick="mostrarTab('ingresar', this)">🔐 Iniciar Sesión</button>
+            <button class="tab-login" onclick="mostrarTab('registro', this)">✨ Registro Cliente</button>
+        </div>
+
+        <div id="tab-ingresar" class="form-login-wrap">
+            <h2>Bienvenido de nuevo</h2>
+            <!--  <p class="login-subtitulo">Usa tu usuario de empleado (ej. <b>ana_admin</b>, <b>carlos_emp</b>) o tu correo
+                registrado.</p> -->
+
+            <div id="error-login" class="alerta-login error" style="display:none"></div>
+            <div id="exito-login" class="alerta-login exito" style="display:none"></div>
+
+            <form onsubmit="event.preventDefault(); iniciarSesion();">
+                <div class="grupo-campo">
+                    <label for="login-email">Usuario o correo electrónico</label>
+                    <input type="text" id="login-email" placeholder="Tu nombre de usuario" requiered
+                        autocomplete="username">
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="login-pass">Contraseña</label>
+                    <div class="campo-password">
+                        <input type="password" id="login-pass" placeholder="Tu contraseña" required
+                            autocomplete="current-password">
+                        <button type="button" class="ojo-btn" onclick="togglePass('login-pass', this)">👁</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="boton boton-full">Entrar</button>
+            </form>
+            <!-- 
+        <div class="caja-credenciales-demo">
+            <h4>🔑 Accesos de prueba (Entorno Local)</h4>
+            <ul>
+                <li><b>Superusuario (CRUD total BD):</b> <code>ana_admin</code> / <code>pelusa2026</code></li>
+                <li><b>Empleado (solo lectura):</b> <code>carlos_emp</code> (o cualquiera de los 19 empleados) / <code>pelusa2026</code></li>
+                <li><b>Cliente:</b> <code>maria.garcia@email.com</code> / <code>Qwaszx</code></li>
+            </ul>
+        </div>
+    </div>
+-->
+            <div id="tab-registro" class="form-login-wrap" style="display:none">
+                <h2>Crear cuenta de cliente</h2>
+                <p class="login-subtitulo">Regístrate para agilizar tus pedidos en Pelusa Crochet.</p>
+
+                <div id="error-registro" class="alerta-login error" style="display:none"></div>
+                <div id="exito-registro" class="alerta-login exito" style="display:none"></div>
+
+                <form onsubmit="event.preventDefault(); registrarse();">
+                    <div class="grupo-campo">
+                        <label for="reg-nombre">Nombre completo</label>
+                        <input type="text" id="reg-nombre" placeholder="Ej: Sofía López" required>
+                    </div>
+                    <div class="grupo-campo">
+                        <label for="reg-email">Correo electrónico</label>
+                        <input type="email" id="reg-email" placeholder="tu@correo.com" required>
+                    </div>
+                    <div class="grupo-campo">
+                        <label for="reg-telefono">Teléfono / WhatsApp</label>
+                        <input type="tel" id="reg-telefono" placeholder="Ej: 5512345678">
+                    </div>
+                    <div class="grupo-campo">
+                        <label for="reg-direccion">Dirección</label>
+                        <input type="text" id="reg-direccion" placeholder="Calle, número y ciudad">
+                    </div>
+                    <div class="grupo-campo">
+                        <label for="reg-pass">Contraseña</label>
+                        <div class="campo-password">
+                            <input type="password" id="reg-pass" placeholder="Mínimo 6 caracteres" required>
+                            <button type="button" class="ojo-btn" onclick="togglePass('reg-pass', this)">👁</button>
+                        </div>
+                    </div>
+                    <div class="grupo-campo">
+                        <label for="reg-pass2">Confirmar contraseña</label>
+                        <div class="campo-password">
+                            <input type="password" id="reg-pass2" placeholder="Repite tu contraseña" required>
+                            <button type="button" class="ojo-btn" onclick="togglePass('reg-pass2', this)">👁</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="boton boton-full">Crear cuenta</button>
+                </form>
+            </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

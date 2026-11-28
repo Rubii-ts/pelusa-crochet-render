@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos - Pelusa Crochet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="hero-pequeño">
+    <h1>Hacer un Pedido</h1>
+    <p>Personaliza tu producto y lo hacemos especialmente para ti</p>
+</section>
+
+<section class="seccion-pedidos">
+    <h2>Formulario de Pedido</h2>
+
+    <form class="formulario-pedido" onsubmit="enviarPedido(event)">
+
+        <div class="fila-dos">
+            <div class="grupo-campo">
+                <label>Tu nombre</label>
+                <input type="text" id="nombre" placeholder="Ej: María García" required>
+            </div>
+            <div class="grupo-campo">
+                <label>Tu WhatsApp</label>
+                <input type="tel" id="telefono" placeholder="Ej: 8341234567" required>
+            </div>
+        </div>
+
+        <div class="grupo-campo">
+            <label>Correo electrónico</label>
+            <input type="email" id="email" placeholder="tucorreo@email.com">
+        </div>
+
+        <div class="grupo-campo">
+            <label>Producto que deseas</label>
+            <select id="producto" onchange="actualizarPrecio()"></select>
+        </div>
+
+        <div class="grupo-campo">
+            <label>Color preferido</label>
+            <div class="colores-opciones">
+                <div class="color-btn" style="background:#d38b5d" onclick="seleccionarColor(this,'Café')" title="Café"></div>
+                <div class="color-btn" style="background:#f6d6c1" onclick="seleccionarColor(this,'Rosa claro')" title="Rosa claro"></div>
+                <div class="color-btn" style="background:#5b3b2e" onclick="seleccionarColor(this,'Café oscuro')" title="Café oscuro"></div>
+                <div class="color-btn" style="background:#a8d8a8" onclick="seleccionarColor(this,'Verde menta')" title="Verde menta"></div>
+                <div class="color-btn" style="background:#aec6cf" onclick="seleccionarColor(this,'Azul cielo')" title="Azul cielo"></div>
+                <div class="color-btn" style="background:#f9ca24" onclick="seleccionarColor(this,'Amarillo')" title="Amarillo"></div>
+                <div class="color-btn" style="background:#ff7675" onclick="seleccionarColor(this,'Rojo')" title="Rojo"></div>
+                <div class="color-btn" style="background:#a29bfe" onclick="seleccionarColor(this,'Lila')" title="Lila"></div>
+                <div class="color-btn" style="background:white;border:1px solid #ccc" onclick="seleccionarColor(this,'Blanco')" title="Blanco"></div>
+            </div>
+            <p class="color-nombre" id="colorSeleccionado">Ninguno seleccionado</p>
+        </div>
+
+        <div class="grupo-campo">
+            <label>Talla / Tamaño</label>
+            <select id="talla">
+                <option value="unica">Talla única</option>
+                <option value="xs">XS / Recién nacido</option>
+                <option value="s">S / 0-3 meses</option>
+                <option value="m">M / 3-6 meses</option>
+                <option value="adulto-s">Adulto S</option>
+                <option value="adulto-m">Adulto M</option>
+                <option value="adulto-l">Adulto L</option>
+            </select>
+        </div>
+
+        <div class="grupo-campo">
+            <label>Cantidad</label>
+            <input type="number" id="cantidad" min="1" max="20" value="1" onchange="actualizarPrecio()">
+        </div>
+
+        <div class="grupo-campo">
+            <label>Notas adicionales / personalización</label>
+            <textarea id="notas" placeholder="Ej: Quiero el oso con un lazo rosa, con el nombre 'Sofía' bordado..."></textarea>
+        </div>
+
+        <div class="precio-estimado" id="precioEstimado">
+            Precio estimado: selecciona un producto
+        </div>
+
+        <button type="submit" class="boton">Enviar Pedido 🧶</button>
+    </form>
+
+    <div class="confirmacion" id="confirmacion">
+        ✅ ¡Tu pedido fue enviado! Ana se pondrá en contacto contigo por WhatsApp en menos de 24 horas.
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

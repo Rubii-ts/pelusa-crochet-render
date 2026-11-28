@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelusa Crochet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="hero" id="inicio">
+    <h1>Tejidos con Amor</h1>
+    <p>Piezas únicas hechas a mano con dedicación y cariño</p>
+    <br>
+    <button class="boton" onclick="window.location.href='catalogo.html'">Ver Catálogo</button>
+</section>
+
+<section class="sobre-mi" id="sobre-mi">
+    <div class="imagen-perfil">
+        <img src="Imagenes/ana.jpeg" alt="Ana - Pelusa Crochet">
+    </div>
+    <div class="texto-sobre-mi">
+        <h2>Sobre Mí</h2>
+        <p>Hola, soy Ana y el crochet es lo que más me gusta hacer. Cada proyecto que creo
+        está hecho con amor y dedicación, utilizando materiales de alta calidad.
+        Mi objetivo es llevar a tu hogar productos únicos y lindos que sean de tu agrado.</p>
+        <p>Comencé a tejer hace 3 años y desde entonces he perfeccionado mis técnicas
+        para ofrecerte productos duraderos y hermosos.</p>
+    </div>
+</section>
+
+<section class="productos" id="productos">
+    <h2>Nuestros Productos</h2>
+    <div id="productosDestacados"></div>
+</section>
+
+<section class="contacto" id="contacto">
+    <h2>Contáctame</h2>
+    <p>¿Tienes alguna pregunta o quieres hacer un pedido?</p>
+    <form class="formulario" onsubmit="enviarFormulario(event)">
+        <input type="text" placeholder="Tu Nombre" required>
+        <input type="email" placeholder="Tu Email" required>
+        <textarea placeholder="Tu Mensaje" required></textarea>
+        <button type="submit" class="boton">Enviar Mensaje</button>
+    </form>
+    <div id="mensajeContacto" style="display:none; margin-top:15px; color:#d38b5d; font-weight:bold;">
+        ✅ ¡Mensaje enviado! Te responderé pronto.
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

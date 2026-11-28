@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Pelusa Crochet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="hero-pequeño">
+    <h1>Preguntas Frecuentes</h1>
+    <p>Todo lo que necesitas saber antes de hacer tu pedido</p>
+</section>
+
+<section class="faq-seccion">
+    <h2>¿Tienes dudas? ¡Aquí las resolvemos!</h2>
+
+    <div class="categoria-faq">
+        <div class="categoria-titulo">🛒 Pedidos</div>
+        <div class="pregunta" onclick="togglePregunta(this)">
+            <div class="pregunta-titulo">¿Cómo hago un pedido? <span class="flecha">▼</span></div>
+            <div class="respuesta">Puedes hacer tu pedido directamente en la sección "Pedidos" de esta página, llenando el formulario con los detalles de lo que quieres. También puedes contactarme por WhatsApp o correo y con gusto te ayudo a elegir.</div>
+        </div>
+        <div class="pregunta" onclick="togglePregunta(this)">
+            <div class="pregunta-titulo">¿Puedo pedir productos personalizados? <span class="flecha">▼</span></div>
+            <div class="respuesta">¡Por supuesto! Todos mis productos pueden personalizarse: colores, tamaños, nombres bordados, combinaciones especiales. En el formulario de pedido hay un campo de notas donde puedes indicar exactamente lo que quieres.</div>
+        </div>
+        <div class="pregunta" onclick="togglePregunta(this)">
+            <div class="pregunta-titulo">¿Cuánto tarda en estar listo mi pedido? <span class="flecha">▼</span></div>
+            <div class="respuesta">El tiempo varía según el producto: amigurumis pequeños 3-5 días, bolsos y bufandas 5-7 días, mantas y prendas grandes hasta 2 semanas. Te informo el tiempo exacto al confirmar tu pedido.</div>
+        </div>
+        <div class="pregunta" onclick="togglePregunta(this)">
+            <div class="pregunta-titulo">¿Puedo cancelar o modificar mi pedido? <span class="flecha">▼</span></div>
+            <div class="respuesta">Puedes modificar o cancelar dentro de las primeras 24 horas después de confirmarlo, siempre que no haya iniciado la elaboración. Escríbeme lo antes posible si necesitas hacer cambios.</div>
+        </div>
+    </div>
+
+    <div class="categoria-faq">
+        <div class="categoria-titulo">💳 Pagos</div>
+        <div class="pregunta" onclick="togglePregunta(this)">
+            <div class="pregunta-titulo">¿Qué métodos de pago aceptan? <span class="flecha">▼</span></div>
+            <div class="respuesta">Acepto transferencia bancaria (BBVA, Banamex, OXXO Pay), pago en efectivo en persona, y también por Mercado Pago. Al confirmar tu pedido te doy los datos de pago.</div>
+        </div>
+        <div class="pregunta" onclick="togglePregunta(this)">
+            <div class="pregunta-titulo">¿Se requiere anticipo? <span class="flecha">▼</span></div>
+            <div class="respuesta">Para pedidos personalizados se solicita el 50% de anticipo al confirmar y el 50% restante al momento de la entrega. Para productos en existencia, el pago es completo.</div>
+        </div>
+    </div>
+
+    <div class="categoria-faq">
+        <div class="categoria-titulo">📦 Envíos y Entregas</div>
+        <div class="pregunta" onclick="togglePregunta(this)">
+            <div class="pregunta-titulo">¿Hacen envíos a domicilio? <span class="flecha">▼</span></div>
+            <div class="respuesta">Sí, hacemos envíos por paquetería (DHL, Estafeta o Correos de México). El costo depende de tu ubicación y se calcula al confirmar el pedido. También puedes recoger en persona si estás en la ciudad.</div>
+        </div>
+        <div class="pregunta" onclick="togglePregunta(this)">
+            <div class="pregunta-titulo">¿Cuánto cuesta el envío? <span class="flecha">▼</span></div>
+            <div class="respuesta">El costo varía entre $80 y $150 según el destino. Envíos gratis en compras mayores a $500 dentro de la ciudad. Para envíos foráneos te doy cotización exacta al confirmar.</div>
+        </div>
+    </div>
+
+    <div class="categoria-faq">
+        <div class="categoria-titulo">🧶 Sobre los Productos</div>
+        <div class="pregunta" onclick="togglePregunta(this)">
+            <div class="pregunta-titulo">¿Qué materiales utilizas? <span class="flecha">▼</span></div>
+            <div class="respuesta">Utilizo hilos de algodón 100% natural, lana acrílica de alta calidad y en algunos casos lana merino. Los rellenos de amigurumis son fibra siliconada hipoalergénica. Todos los materiales son seguros para bebés.</div>
+        </div>
+        <div class="pregunta" onclick="togglePregunta(this)">
+            <div class="pregunta-titulo">¿Son seguros los amigurumis para niños pequeños? <span class="flecha">▼</span></div>
+            <div class="respuesta">Los amigurumis están hechos con materiales seguros, pero los ojos son piezas pequeñas. Para bebés menores de 3 años recomiendo los modelos con ojos bordados. Puedes indicarlo en tu pedido.</div>
+        </div>
+        <div class="pregunta" onclick="togglePregunta(this)">
+            <div class="pregunta-titulo">¿Tienen garantía los productos? <span class="flecha">▼</span></div>
+            <div class="respuesta">Sí, todos los productos tienen garantía de 30 días por defectos de fabricación. Si algo se descose o rompe en condiciones normales de uso, lo reparo sin costo. No cubre daños por mal uso o lavado incorrecto.</div>
+        </div>
+    </div>
+
+    <div class="contacto-final">
+        <h3>¿No encontraste tu respuesta?</h3>
+        <p>Escríbeme directamente y con gusto te ayudo 💬</p>
+        <button class="boton" onclick="window.location.href='index.html#contacto'">Contáctame</button>
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

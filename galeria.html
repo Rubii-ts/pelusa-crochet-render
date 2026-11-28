@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería - Pelusa Crochet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="hero-pequeño">
+    <h1>Galería de Trabajos</h1>
+    <p>Piezas terminadas con amor — da clic en una para ver más</p>
+</section>
+
+<section class="galeria-seccion">
+    <h2>Trabajos Recientes</h2>
+    <p class="subtitulo">Cada pieza es única e irrepetible ✨</p>
+    <div class="galeria-grid" id="galeriaGrid"></div>
+</section>
+
+<div class="modal" id="modal" onclick="cerrarModalFondo(event)">
+    <div class="modal-contenido">
+        <button class="cerrar-modal" onclick="cerrarModal()">✕</button>
+        <div class="modal-img-wrap">
+            <img id="modalImg" src="" alt="">
+        </div>
+        <h3 id="modalTitulo"></h3>
+        <p id="modalDesc"></p>
+        <p id="modalPrecio" class="modal-precio"></p>
+        <div class="likes">
+            <button class="like-btn" onclick="darLike()">❤️ Me encanta</button>
+            <span class="like-count" id="likeCount">0</span>
+        </div>
+        <br>
+        <button class="boton" onclick="window.location.href='pedidos.html'">¡Quiero uno igual!</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

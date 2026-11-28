@@ -1,0 +1,33 @@
+# Entorno virtual y Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Base de datos local y archivos generados
+db.sqlite3
+staticfiles/
+media/
+
+# Variables de entorno y credenciales
+.env
+.env.*
+
+# Documentación y archivos no necesarios para la app
+*.md
+*.txt
+!requirements.txt
+*.pdf
+*.docx
+
+# Archivos específicos de GCP (no usados en Render)
+.gcloudignore
+subir_a_bucket.py
+
+# Archivos del sistema / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
